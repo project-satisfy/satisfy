@@ -75,8 +75,7 @@ You can run satisfy using prebuilt docker image. Here is an example how to setup
 
 1. Create dir for configuration files
 2. Add parameters.yml file, can be copied from config/parameters.yml.dist
-3. Add auth.json with all required composer authentication tokens
-4. Add simple satis.json with basic information
+3. Add simple satis.json with basic information
 5. Create docker-compose.yml using example below
 6. Start containers `docker-compose up`
 7. Access container shell `docker compose exec php bash`
@@ -91,7 +90,6 @@ services:
     volumes:
       - ./satis.json:/var/www/html/satis.json
       - ./parameters.yml:/var/www/html/config/parameters.yml
-      - ./auth.json:/var/www/.composer/auth.json:ro
       - satis-public:/var/www/html/public
     environment:
       APP_ENV: ${APP_ENV:-dev}

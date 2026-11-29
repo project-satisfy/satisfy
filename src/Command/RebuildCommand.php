@@ -10,12 +10,14 @@ use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
-use Symfony\Component\DependencyInjection\ContainerAwareInterface;
-use Symfony\Component\DependencyInjection\ContainerAwareTrait;
 
-class RebuildCommand extends Command implements ContainerAwareInterface
+class RebuildCommand extends Command
 {
-    use ContainerAwareTrait;
+    public function __construct(
+        private readonly string $satisFilename,
+    ) {
+        parent::__construct();
+    }
 
     /**
      * {@inheritdoc}
@@ -47,7 +49,7 @@ class RebuildCommand extends Command implements ContainerAwareInterface
      */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $configFile = $this->container->getParameter('satis_filename');
+        $configFile = $this->satisFilename;
         $lifetime = (int)$input->getOption('lifetime');
         $outputDir = $input->getArgument('output-dir');
 
