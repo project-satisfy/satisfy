@@ -45,11 +45,11 @@ By default, the `satis.json` file is expected at the project root, but You can s
 
 ### Application configuration
 
-* Customize `app/config/parameters.yml` according to your needs.
+* Customize `config/parameters.yml` according to your needs.
 
 ### Security
 
-You can restrict the access setting `admin.auth` parameter (in `app/config/parameters.yml`) to `true`. Set authorized users in `admin.users` config array.
+You can restrict the access setting `admin.auth` parameter (in `config/parameters.yml`) to `true`. Set authorized users in `admin.users` config array.
 
 ## Run Satisfy
 
@@ -69,7 +69,7 @@ A bin shortcut to Satis is already included in Satisfy, so run the following com
 
 For example, you can trigger a package generation for your BitBucket project by setting up a BitBucket webhook to connect back to [your-satis-url]/webhook/bitbucket every time you do a code push. This is more efficient than doing a full build and avoids you having to run full builds on a frequent schedule or logging in to the admin interface just to force a build.
 
-## Prebuilt docker image
+## Prebuilt Docker images
 
 You can run satisfy using prebuilt docker image. Here is an example how to setup it.
 
@@ -79,24 +79,35 @@ You can run satisfy using prebuilt docker image. Here is an example how to setup
 4. Add simple satis.json with basic information
 5. Create docker-compose.yml using example below
 6. Start containers `docker-compose up`
-7. Access container shell `docker-compose exec php bash`
+7. Access container shell `docker compose exec php bash`
 8. Run initial build `./bin/satis build`
 9. Open satis page on `http://localhost:8000`
 
 ```
-version: '3'
 services:
   php:
-    image: ghcr.io/project-satisfy/satisfy:latest
-    ports:
-      - "${APP_PORT:-8000}:80"
+    image: ghcr.io/project-satisfy/satisfy-php:${SATISFY_VERSION:-latest}
+    working_dir: /var/www/html
     volumes:
       - ./satis.json:/var/www/html/satis.json
       - ./parameters.yml:/var/www/html/config/parameters.yml
       - ./auth.json:/var/www/.composer/auth.json:ro
+      - satis-public:/var/www/html/public
     environment:
       APP_ENV: ${APP_ENV:-dev}
       APP_DEBUG: ${APP_DEBUG:-1}
+
+  nginx:
+    image: ghcr.io/project-satisfy/satisfy-nginx:${SATISFY_VERSION:-latest}
+    ports:
+      - "${APP_PORT:-8000}:80"
+    volumes:
+      - satis-public:/var/www/html/public:ro
+    depends_on:
+      - php
+
+volumes:
+  satis-public:
 ```
 
 ## Authors

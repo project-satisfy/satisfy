@@ -1,17 +1,26 @@
 services:
-  php:
+  nginx:
     build:
-      context: ./docker/php
-    container_name: satisfy_php
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+    container_name: satisfy_nginx
     working_dir: /var/www/html
     ports:
       - "${APP_PORT:-8000}:80"
     volumes:
+      - ./public:/var/www/html/public
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: satisfy_php
+    working_dir: /var/www/html
+    user: ${DOCKER_USER:-1000:1000}
+    volumes:
       - .:/var/www/html
-      - ./docker/php/unit.json:/docker-entrypoint.d/config.json
       - /var/www/.composer
     environment:
       APP_ENV: ${APP_ENV:-dev}
       APP_DEBUG: ${APP_DEBUG:-1}
-      APP_PATH: /var/www/html
-      COMPOSER_HOME: /var/www/.composer
+      COMPOSER_HOME: ${COMPOSER_HOME:-var/composer}
+      COMPOSER_CACHE_DIR: ${COMPOSER_CACHE_DIR:-var/composer/cache}

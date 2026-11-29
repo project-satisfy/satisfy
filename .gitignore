@@ -3,7 +3,6 @@
 .env.prod.local
 config/parameters.yml
 /bin
-/vendor/
 /composer.phar
 /var/*
 /.composer

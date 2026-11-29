@@ -5,4 +5,3 @@ parameters:
     admin.auth: false
     admin.users: []
     composer.home: "%env(resolve:COMPOSER_HOME)%"
-    composer.cache: "%env(resolve:COMPOSER_CACHE)%"

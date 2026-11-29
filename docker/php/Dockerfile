@@ -1,15 +1,31 @@
-FROM unit:1.34.2-php8.4
+FROM php:8.4-fpm-trixie
 
-RUN apt update && \
-    apt install -qy wget curl git zip unzip && \
-    apt clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+RUN apt update  \
+    && apt install -qy \
+    wget \
+    curl \
+    git \
+    libzip-dev \
+    zip \
+    unzip \
+    && apt clean \
+    && rm -rf /var/lib/apt/lists/*
 
-ADD --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/releases/download/2.7.34/install-php-extensions /usr/local/bin/
-RUN install-php-extensions @composer zip
+RUN docker-php-ext-install -j$(nproc) zip
 
-RUN chown -R www-data:www-data /var/www
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+COPY docker/php/php.ini /usr/local/etc/php/conf.d/satisfy.ini
 
-COPY php.ini /usr/local/etc/php/conf.d/satisfy.ini
+ENV APP_ENV=prod \
+    APP_DEBUG=0 \
+    COMPOSER_HOME=/var/www/.composer \
+    COMPOSER_CACHE_DIR=/var/www/html/var/cache/composer
+
+WORKDIR /var/www/html
+COPY --chown=www-data:www-data . /var/www/html/
+
+RUN mkdir -p /var/www/.composer /var/www/html/var \
+    && chown -R www-data:www-data /var/www
 
 USER www-data
 RUN mkdir -p ~/.ssh && chmod 0700 ~/.ssh && ssh-keyscan -H github.com >> ~/.ssh/known_hosts && \
@@ -18,5 +34,4 @@ RUN mkdir -p ~/.ssh && chmod 0700 ~/.ssh && ssh-keyscan -H github.com >> ~/.ssh/
     wget -O ~/.composer/keys.tags.pub https://composer.github.io/releases.pub && \
     git config --global --add safe.directory /var/www/html
 
-USER root
-RUN git config --system --add safe.directory /var/www/html
+RUN composer install --no-interaction --no-progress --prefer-dist --optimize-autoloader
