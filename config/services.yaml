@@ -10,7 +10,6 @@ parameters:
     admin.auth: false
     admin.users: {  }
     composer.home: '%env(resolve:COMPOSER_HOME)%'
-    composer.cache: '%env(resolve:COMPOSER_CACHE)%'
     log.handler: 'file_log'
     log.level: 'error'
     github.secret: '%env(GITHUB_SECRET)%'
@@ -44,6 +43,8 @@ services:
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
     Playbloom\Command\RebuildCommand:
+        arguments:
+            $satisFilename: '%satis_filename%'
         tags:
             - { name: console.command }
 
