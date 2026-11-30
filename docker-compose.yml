@@ -1,13 +1,12 @@
 services:
   nginx:
-    build:
-      context: .
-      dockerfile: docker/nginx/Dockerfile
+    image: nginx:${NGINX_VERSION:-latest}
     container_name: satisfy_nginx
     working_dir: /var/www/html
     ports:
       - "${APP_PORT:-8000}:80"
     volumes:
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
       - ./public:/var/www/html/public
   php:
     build:

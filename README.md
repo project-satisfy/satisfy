@@ -96,10 +96,11 @@ services:
       APP_DEBUG: ${APP_DEBUG:-1}
 
   nginx:
-    image: ghcr.io/project-satisfy/satisfy-nginx:${SATISFY_VERSION:-latest}
+    image: nginx:${NGINX_VERSION:-latest}
     ports:
       - "${APP_PORT:-8000}:80"
     volumes:
+      - ./default.conf:/etc/nginx/conf.d/default.conf:ro
       - satis-public:/var/www/html/public:ro
     depends_on:
       - php

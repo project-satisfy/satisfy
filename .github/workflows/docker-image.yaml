@@ -38,19 +38,6 @@ jobs:
           cache-from: type=gha,scope=satisfy-php
           cache-to: type=gha,scope=satisfy-php,mode=max
 
-      - name: Build nginx image for pull request
-        if: github.event_name == 'pull_request'
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          file: ./docker/nginx/Dockerfile
-          pull: true
-          load: true
-          platforms: linux/amd64
-          tags: satisfy-nginx:check
-          cache-from: type=gha,scope=satisfy-nginx
-          cache-to: type=gha,scope=satisfy-nginx,mode=max
-
       - name: Run Composer diagnostics
         if: github.event_name == 'pull_request'
         run: |
@@ -70,17 +57,6 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: ghcr.io/${{ github.repository }}-php
-          tags: |
-            type=semver,pattern={{version}}
-            type=semver,pattern={{major}}.{{minor}}
-            type=semver,pattern={{major}}
-            type=raw,value=latest
-
-      - name: Extract nginx image metadata
-        id: meta-nginx
-        uses: docker/metadata-action@v5
-        with:
-          images: ghcr.io/${{ github.repository }}-nginx
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
@@ -108,17 +84,3 @@ jobs:
           labels: ${{ steps.meta-php.outputs.labels }}
           cache-from: type=gha,scope=satisfy-php
           cache-to: type=gha,scope=satisfy-php,mode=max
-
-      - name: Publish nginx image
-        if: github.event_name == 'release'
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          file: ./docker/nginx/Dockerfile
-          pull: true
-          push: true
-          platforms: linux/amd64,linux/arm64
-          tags: ${{ steps.meta-nginx.outputs.tags }}
-          labels: ${{ steps.meta-nginx.outputs.labels }}
-          cache-from: type=gha,scope=satisfy-nginx
-          cache-to: type=gha,scope=satisfy-nginx,mode=max
