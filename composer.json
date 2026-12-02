@@ -23,7 +23,7 @@
     },
     "minimum-stability": "stable",
     "require": {
-        "php": ">=8.2",
+        "php": ">=8.4",
         "ext-json": "*",
         "ext-xml": "*",
         "composer/composer": "^2.4",
@@ -57,11 +57,11 @@
     "require-dev": {
         "mikey179/vfsstream": "^1.6",
         "friendsofphp/php-cs-fixer": "^3.1",
-        "phpstan/phpstan": "^1.0",
-        "phpstan/phpstan-phpunit": "^1.0",
-        "phpstan/phpstan-symfony": "^1.0",
+        "phpstan/phpstan": "^2.0",
+        "phpstan/phpstan-phpunit": "^2.0",
+        "phpstan/phpstan-symfony": "^2.0",
         "phpspec/prophecy-phpunit": "^2.0",
-        "phpunit/phpunit": "^10.5",
+        "phpunit/phpunit": "^13.0",
         "symfony/browser-kit": "7.4.*",
         "symfony/stopwatch": "7.4.*",
         "symfony/web-profiler-bundle": "7.4.*",
@@ -89,8 +89,7 @@
     },
     "extra": {
         "symfony": {
-            "allow-contrib": false,
-            "require": "7.4.*"
+            "allow-contrib": false
         },
         "branch-alias": {
             "dev-master": "1.0.x-dev"

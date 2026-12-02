@@ -3,6 +3,7 @@
 namespace Playbloom\Tests\Manager;
 
 use org\bovigo\vfs\vfsStreamFile;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Playbloom\Model\Configuration;
 use Playbloom\Persister\JsonPersister;
@@ -34,10 +35,8 @@ class ManagerConfigValidatorTest extends TestCase
         $this->vfsTearDown();
     }
 
-    /**
-     * @dataProvider configFileProvider
-     */
-    public function testConfigIsMatchingSatisSchema($configFilename): void
+    #[DataProvider('configFileProvider')]
+    public function testConfigIsMatchingSatisSchema(string $configFilename): void
     {
         $this->assertTrue(copy($configFilename, $this->config->url()));
         $persister = $this->prophesize(JsonPersister::class);

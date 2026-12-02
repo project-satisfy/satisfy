@@ -2,6 +2,7 @@
 
 namespace Playbloom\Tests\Webhook;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Playbloom\Controller\WebhookController;
 use Playbloom\Model\Repository;
 use Playbloom\Process\ProcessFactory;
@@ -28,10 +29,8 @@ class BitbucketWebhookTest extends KernelTestCase
         self::bootKernel();
     }
 
-    /**
-     * @dataProvider invalidRequestProvider
-     */
-    public function testInvalidRequestMustThrowException($request): void
+    #[DataProvider('invalidRequestProvider')]
+    public function testInvalidRequestMustThrowException(Request $request): void
     {
         $this->expectException(BadRequestHttpException::class);
         $controller = self::$kernel->getContainer()->get(WebhookController::class);

@@ -7,6 +7,7 @@ use org\bovigo\vfs\vfsStream;
 use org\bovigo\vfs\vfsStreamDirectory;
 use org\bovigo\vfs\vfsStreamFile;
 use PHPUnit\Framework\AssertionFailedError;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use Playbloom\Model\Configuration;
 use Playbloom\Persister\ConfigurationNormalizer;
 use Playbloom\Persister\FilePersister;
@@ -49,12 +50,14 @@ class BuildCommandTest extends KernelTestCase
         parent::tearDown();
     }
 
+    #[RunInSeparateProcess]
     public function testMissingConfigBuildMustFail()
     {
         $file = $this->vfsRoot->url() . '/satis.json';
         $input = $this->createInput($file);
         $output = $this->createOutput();
         $application = $this->createSatisApplication();
+        $application->setCatchErrors(false);
         $exitCode = $application->run($input, $output);
 
         $this->assertEquals(1, $exitCode);
@@ -63,6 +66,7 @@ class BuildCommandTest extends KernelTestCase
         $this->assertMatchesRegularExpression('/^File not found: ' . preg_quote($file, '/') . '$/m', $outputContent);
     }
 
+    #[RunInSeparateProcess]
     public function testMinimalConfigBuild()
     {
         $file = new vfsStreamFile('satis.json');
@@ -86,6 +90,7 @@ class BuildCommandTest extends KernelTestCase
         $this->assertTrue($include->hasChildren());
     }
 
+    #[RunInSeparateProcess]
     public function testDefaultFormConfigBuild()
     {
         $file = new vfsStreamFile('satis.json');
