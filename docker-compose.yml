@@ -4,22 +4,31 @@ services:
     container_name: satisfy_nginx
     working_dir: /var/www/html
     ports:
-      - "${APP_PORT:-8000}:80"
+      - "127.0.0.1:${APP_PORT:-8000}:80"
     volumes:
       - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
-      - ./public:/var/www/html/public
+      - ./public:/var/www/html/public:ro
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
   php:
     build:
       context: .
       dockerfile: docker/php/Dockerfile
     container_name: satisfy_php
     working_dir: /var/www/html
-    user: ${DOCKER_USER:-1000:1000}
+    user: ${DOCKER_USER:-33:33}
     volumes:
       - .:/var/www/html
       - /var/www/.composer
     environment:
       APP_ENV: ${APP_ENV:-dev}
       APP_DEBUG: ${APP_DEBUG:-1}
-      COMPOSER_HOME: ${COMPOSER_HOME:-var/composer}
-      COMPOSER_CACHE_DIR: ${COMPOSER_CACHE_DIR:-var/composer/cache}
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
