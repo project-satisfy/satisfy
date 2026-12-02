@@ -1,7 +1,6 @@
 .env.local
 .env.local.php
 .env.prod.local
-config/parameters.yml
 /bin
 /composer.phar
 /var/*
@@ -10,6 +9,7 @@ config/parameters.yml
 
 # Satis default configuration
 satis.json
+/admin-users.json
 public/packages.json
 public/index.html
 public/include/*

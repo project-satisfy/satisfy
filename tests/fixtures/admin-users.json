@@ -1,0 +1,7 @@
+[
+  {
+    "username": "test",
+    "password": "test",
+    "roles": ["ROLE_ADMIN"]
+  }
+]
