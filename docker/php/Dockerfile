@@ -36,8 +36,14 @@ COPY --chown=www-data:www-data . /var/www/html/
 
 USER www-data
 WORKDIR /var/www/html
-RUN mkdir -p ~/.ssh && chmod 0700 ~/.ssh && ssh-keyscan -H github.com >> ~/.ssh/known_hosts && \
-    mkdir -p ~/.composer && chown www-data:www-data ~/.composer && \
+
+# SSH client setup
+RUN mkdir -p ~/.ssh && chmod 0700 ~/.ssh && \
+    ssh-keyscan -H github.com >> ~/.ssh/known_hosts && \
+    ssh-keyscan -H ssh.bitbucket.org >> ~/.ssh/known_hosts
+
+# Composer setup
+RUN mkdir -p ~/.composer && chown www-data:www-data ~/.composer && \
     wget -O ~/.composer/keys.dev.pub https://composer.github.io/snapshots.pub && \
     wget -O ~/.composer/keys.tags.pub https://composer.github.io/releases.pub && \
     git config --global --add safe.directory /var/www/html
