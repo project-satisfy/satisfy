@@ -56,6 +56,7 @@ class BitbucketWebhookTest extends KernelTestCase
 
     public function testValidRequestMustTriggerBuild(): void
     {
+        $repositoryUrl = 'git@ssh.bitbucket.org:test/test.git';
         $container = self::$kernel->getContainer();
         $rootPath = $container->getParameter('kernel.project_dir');
 
@@ -66,7 +67,7 @@ class BitbucketWebhookTest extends KernelTestCase
 
         /** @var Manager $manager */
         $manager = $container->get(Manager::class);
-        $manager->add(new Repository('git@bitbucket.org:test/test.git'));
+        $manager->add(new Repository($repositoryUrl));
 
         $process = $this->prophesize(Process::class);
         $process
@@ -75,7 +76,7 @@ class BitbucketWebhookTest extends KernelTestCase
             ->willReturn(0);
 
         $command = ['bin/satis', 'build', 'vfs://root/satis.json', 'public', '--skip-errors', '--no-ansi', '--verbose'];
-        $command[] = '--repository-url=git@bitbucket.org:test/test.git';
+        $command[] = '--repository-url=' . $repositoryUrl;
         $command[] = '--repository-strict';
         $processFactory
             ->create(Argument::exact($command), Argument::type('integer'))
