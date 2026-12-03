@@ -29,6 +29,8 @@ services:
     environment:
       APP_ENV: ${APP_ENV:-dev}
       APP_DEBUG: ${APP_DEBUG:-1}
+      COMPOSER_HOME: ${COMPOSER_HOME:-/var/www/.composer}
+      COMPOSER_CACHE_DIR: ${COMPOSER_CACHE_DIR:-/var/www/.composer/cache}
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
