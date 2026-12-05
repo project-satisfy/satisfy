@@ -1,7 +1,0 @@
-parameters:
-    secret: "%env(APP_SECRET)%"
-    satis_filename: "%env(resolve:SATIS_CONFIG)%"
-    satis_log_path: "%env(resolve:SATIS_LOG)%"
-    admin.auth: false
-    admin.users: []
-    composer.home: "%env(resolve:COMPOSER_HOME)%"

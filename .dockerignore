@@ -1,13 +1,13 @@
 /.github
 /bin/*
 !/bin/console
-/config/parameters.yml
 /tests
 /var
 /vendor
 /.env.local
 /.env.local.php
 /.env.*.local
+/admin-users.json
 /public/packages.json
 /public/index.html
 /public/include
