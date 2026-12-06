@@ -41,15 +41,28 @@ Basically, it just reads/writes the satis.json file and provides a web CRUD.
 * or use interactice satis CLI tool `./bin/satis init`
 * or submit form at /admin/configuration
 
-By default, the `satis.json` file is expected at the project root, but You can set another path under the parameter `satis_filename`.
+By default, the `satis.json` file is expected at the project root. Set the `SATIS_CONFIG` environment variable to use another path.
 
 ### Application configuration
 
-* Customize `config/parameters.yml` according to your needs.
+Application settings are provided through environment variables. For local configuration, set them in `.env.local`.
 
 ### Security
 
-You can restrict the access setting `admin.auth` parameter (in `config/parameters.yml`) to `true`. Set authorized users in `admin.users` config array.
+Admin authentication is disabled by default. To enable it, set `ADMIN_AUTH=1` and create `admin-users.json` in the project root.
+The default path can be changed with `ADMIN_USERS_FILE`.
+
+The file contains a JSON list of users. Each user must have a non-empty username, a password, and a non-empty list of roles:
+
+```json
+[
+  {
+    "username": "admin",
+    "password": "replace-with-password",
+    "roles": ["ROLE_ADMIN"]
+  }
+]
+```
 
 ## Run Satisfy
 
@@ -73,14 +86,14 @@ For example, you can trigger a package generation for your BitBucket project by 
 
 You can run satisfy using prebuilt docker image. Here is an example how to setup it.
 
-1. Create dir for configuration files
-2. Add parameters.yml file, can be copied from config/parameters.yml.dist
-3. Add simple satis.json with basic information
-5. Create docker-compose.yml using example below
-6. Start containers `docker-compose up`
-7. Access container shell `docker compose exec php bash`
-8. Run initial build `./bin/satis build`
-9. Open satis page on `http://localhost:8000`
+1. Create a directory for configuration files.
+2. Create `.env.local` and set `ADMIN_AUTH=0`, or set `ADMIN_AUTH=1` and create `admin-users.json` as described above.
+3. Add a simple `satis.json` with basic information.
+4. Create `docker-compose.yml` using the example below. When authentication is enabled, mount `admin-users.json` into the PHP container as shown in the comment.
+5. Start the containers with `docker compose up`.
+6. Access container shell `docker compose exec php bash`
+7. Run the initial build with `./bin/satis build`. 
+8. Open the Satis page at `http://localhost:8000`.
 
 ```
 services:
@@ -89,8 +102,10 @@ services:
     working_dir: /var/www/html
     volumes:
       - ./satis.json:/var/www/html/satis.json
-      - ./parameters.yml:/var/www/html/config/parameters.yml
+      - ./.env.local:/var/www/html/.env.local:ro
       - satis-public:/var/www/html/public
+      # Include this mount when ADMIN_AUTH=1:
+      # - ./admin-users.json:/var/www/html/admin-users.json:ro
     environment:
       APP_ENV: ${APP_ENV:-dev}
       APP_DEBUG: ${APP_DEBUG:-1}
