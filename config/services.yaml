@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=../vendor/symfony/dependency-injection/Loader/schema/services.schema.json
 # This file is the entry point to configure your own services.
 # Files in the packages/ subdirectory configure your dependencies.
 
@@ -7,8 +8,8 @@ parameters:
     secret: '%env(APP_SECRET)%'
     satis_filename: '%env(resolve:SATIS_CONFIG)%'
     satis_log_path: '%env(resolve:SATIS_LOG)%'
-    admin.auth: false
-    admin.users: {  }
+    admin.auth: '%env(bool:ADMIN_AUTH)%'
+    admin.users_file: '%env(resolve:ADMIN_USERS_FILE)%'
     composer.home: '%env(resolve:COMPOSER_HOME)%'
     log.handler: 'file_log'
     log.level: 'error'
@@ -34,6 +35,12 @@ services:
 
     # makes classes in src/ available to be used as services
     # this creates a service per class whose id is the fully-qualified class name
+    Symfony\Component\Security\Core\User\InMemoryUserProvider:
+        factory: [ '@Playbloom\Security\InMemoryUserProviderFactory', 'create' ]
+        arguments:
+            - '%admin.auth%'
+            - '%admin.users_file%'
+
     Playbloom\:
         resource: '../src/'
         exclude:

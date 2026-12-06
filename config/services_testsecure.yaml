@@ -1,6 +1,3 @@
 parameters:
     admin.auth: true
-    admin.users:
-        test:
-            password: test
-            roles: 'ROLE_ADMIN'
+    admin.users_file: '%kernel.project_dir%/tests/fixtures/admin-users.json'
