@@ -2,7 +2,10 @@
 
 use Symfony\Component\Dotenv\Dotenv;
 
-require __DIR__ . '/../config/bootstrap.php';
+require dirname(__DIR__).'/vendor/autoload.php';
 
-unset($_SERVER['APP_ENV']);
-(new Dotenv())->usePutenv()->loadEnv(__DIR__ . '/../.env');
+(new Dotenv())->bootEnv(dirname(__DIR__).'/.env');
+
+if ($_SERVER['APP_DEBUG']) {
+    umask(0000);
+}

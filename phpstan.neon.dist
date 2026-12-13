@@ -1,18 +1,18 @@
 parameters:
-	level: 5
-	paths:
-		- src
-		- tests
-	fileExtensions:
-		- php
-	symfony:
-		containerXmlPath: var/cache/test/Playbloom_KernelTestDebugContainer.xml
-	ignoreErrors:
-		- '#Call to an undefined method Prophecy\\Prophecy\\ObjectProphecy.+\(\)#'
-	reportUnmatchedIgnoredErrors: false
-	inferPrivatePropertyTypeFromConstructor: true
+    level: 5
+    paths:
+        - src
+        - tests
+    fileExtensions:
+        - php
+    symfony:
+        containerXmlPath: var/cache/test/Playbloom_KernelTestDebugContainer.xml
+    ignoreErrors:
+        - '#Call to an undefined method Prophecy\\Prophecy\\ObjectProphecy.+\(\)#'
+    reportUnmatchedIgnoredErrors: false
+    inferPrivatePropertyTypeFromConstructor: true
 
 includes:
-	- vendor/phpstan/phpstan-phpunit/extension.neon
-	- vendor/phpstan/phpstan-phpunit/rules.neon
-	- vendor/phpstan/phpstan-symfony/extension.neon
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+    - vendor/phpstan/phpstan-phpunit/rules.neon
+    - vendor/phpstan/phpstan-symfony/extension.neon

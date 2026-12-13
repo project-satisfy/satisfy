@@ -45,7 +45,7 @@ class RepositoryType extends AbstractType
                     'choices' => array_combine($types, $types),
                     'constraints' => [
                         new Assert\NotBlank(),
-                        new Assert\Choice(['choices' => $types]),
+                        new Assert\Choice(choices: $types),
                     ],
                 ]
             )
