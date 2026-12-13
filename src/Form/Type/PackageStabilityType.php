@@ -38,7 +38,7 @@ class PackageStabilityType extends AbstractType
                 'choices' => self::STABILITY_LEVELS,
                 'constraints' => [
                     new Assert\NotBlank(),
-                    new Assert\Choice(['choices' => self::STABILITY_LEVELS]),
+                    new Assert\Choice(choices: self::STABILITY_LEVELS),
                 ],
             ]);
     }

@@ -110,7 +110,7 @@ END,
                 'required' => false,
                 'choices' => PackageStabilityType::STABILITY_LEVELS,
                 'constraints' => [
-                    new Assert\Choice(['choices' => PackageStabilityType::STABILITY_LEVELS]),
+                    new Assert\Choice(choices: PackageStabilityType::STABILITY_LEVELS),
                 ],
             ])
             ->add('minimumStabilityPerPackage', CollectionType::class, [
