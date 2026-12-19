@@ -1,7 +1,8 @@
 FROM php:8.4-fpm-trixie
 
 # Install system dependencies
-RUN apt update  \
+RUN apt update -q \
+    && apt upgrade -qy \
     && apt install -qy --no-install-recommends \
     wget \
     curl \
